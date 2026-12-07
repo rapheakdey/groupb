@@ -19,7 +19,7 @@ services:
 
   fastapi:
     build: 
-      context: ./fastapi
+      context: .
       dockerfile: fastapi/Dockerfile
 
     ports:
