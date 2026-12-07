@@ -7,6 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: groupb_admin_Pheakdey 
     ports:
+      - "9098:8000"
 
   client:
     build: 
@@ -14,3 +15,12 @@ services:
       dockerfile: Dockerfile
     container_name: groupb_client_Pheakdey
     ports:
+      - "9099:8000"
+
+  fastapi:
+    build: 
+      context: ./fastapi
+      dockerfile: Dockerfile
+    container_name: groupb_fastapi_Pheakdey
+    ports:
+      - "9097:8000"
