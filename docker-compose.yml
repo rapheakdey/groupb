@@ -7,7 +7,6 @@ services:
       dockerfile: Dockerfile
     container_name: groupb_admin_Pheakdey 
     ports:
-      - "9098:80"
 
   client:
     build: 
