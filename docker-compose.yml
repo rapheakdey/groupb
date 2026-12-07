@@ -15,4 +15,3 @@ services:
       dockerfile: Dockerfile
     container_name: groupb_client_Pheakdey
     ports:
-      - "9099:80"
