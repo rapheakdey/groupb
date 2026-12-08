@@ -23,4 +23,4 @@ services:
       dockerfile: fastapi/Dockerfile
 
       ports:
-      - "9097:8000"
+      - "8097:8000"
