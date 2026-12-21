@@ -17,6 +17,20 @@ services:
     ports:
       - "9099:8000"
 
+  postgresql:
+   build:
+      context: ./postgresql
+      dockerfile: Dockerfile
+  container_name: postgresql
+  environment:
+  - POSTGRES_USER=postgres
+  - POSTGRES_PASSWORD=postgres
+  - POSTGRES_DB=postgres
+  ports:
+  - "5432:5432"
+
+
+
   fastapi:
     build: 
       context: .

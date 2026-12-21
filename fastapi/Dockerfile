@@ -1,10 +1,11 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-buster
+
 
 COPY fastapi/ fastapi/
 
 WORKDIR /
 
-RUN pip3 install fastapi[standard]
+RUN pip3 install fastapi[standard] asyncpg
 
 EXPOSE 8000
 
