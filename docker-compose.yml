@@ -2,39 +2,51 @@ name: groupb
 
 services:
   admin:
-    build: 
+    build:
       context: ./admin
       dockerfile: Dockerfile
-     
     ports:
-      - "9098:8000"
+      - "9098:80"
 
   client:
-    build: 
+    build:
       context: ./client
       dockerfile: Dockerfile
-    
     ports:
-      - "9099:8000"
+      - "9099:80"
 
   postgresql:
-   build:
-      context: ./postgresql
-      dockerfile: Dockerfile
-  container_name: postgresql
-  environment:
-  - POSTGRES_USER=postgres
-  - POSTGRES_PASSWORD=postgres
-  - POSTGRES_DB=postgres
-  ports:
-  - "5432:5432"
-
-
+    image: postgres:17-alpine
+    container_name: postgresql
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   fastapi:
-    build: 
+    build:
       context: .
       dockerfile: fastapi/Dockerfile
-
+    environment:
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_HOST=postgresql
+      - DB_PORT=5432
+      - DB_NAME=postgres
     ports:
       - "8097:8000"
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

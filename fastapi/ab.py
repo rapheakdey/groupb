@@ -81,7 +81,7 @@ async def delete_user(id):
 
 
 # Run database initialization
-if __name__ == "main":
+if __name__ == "__main__":
     import asyncio
 
     asyncio.run(create_table())
